@@ -8,6 +8,8 @@ let
         # cabal dependencies
         abstract-par
         base
+        bytestring
+        Cabal-syntax
         containers
         deepseq
         directory
@@ -23,6 +25,10 @@ let
         process
         text
         transformers
+        # test dependencies
+        tasty
+        tasty-golden
+        temporary
         # extra useful dependencies
         pretty-show
         #rio
