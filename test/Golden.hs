@@ -65,6 +65,9 @@ main =
           golden bin "re-export" "both/src/Both.hs"
         , -- The file depends only on the package that re-exports the module.
           golden bin "re-export" "only/src/Only.hs"
+        , -- Explicit level imports (import splice, import quote) are grouped
+          -- with the other imports of their package.
+          golden bin "level-imports" "pkg/src/Pkg.hs"
         ]
 
 

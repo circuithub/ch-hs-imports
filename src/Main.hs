@@ -402,7 +402,19 @@ parseImport = (<?> "parseImport") $ do
   spacesFollowingSource <-
     (<?> "spacesFollowingSource") $
     Text.pack <$> many spaceChar
- 
+
+  -- The level of an explicit level import (GHC 9.14's ExplicitLevelImports),
+  -- as in @import splice M@. It may instead follow the module name, as
+  -- @qualified@ may, which leaves it in the rest of the line.
+  maybeLevel <-
+    (<?> "maybeLevel") $
+    try (Just <$> (string "splice" <|> string "quote") <* lookAhead spaceChar) <|>
+    pure Nothing
+
+  spacesFollowingLevel <-
+    (<?> "spacesFollowingLevel") $
+    Text.pack <$> many spaceChar
+
   maybeQualified <-
     (<?> "maybeQualified") $
     try (Just <$> string "qualified") <|> pure Nothing
@@ -447,6 +459,8 @@ parseImport = (<?> "parseImport") $ do
               , spacesFollowingImport
               , fromMaybe "" maybeSource
               , spacesFollowingSource
+              , fromMaybe "" maybeLevel
+              , spacesFollowingLevel
               , fromMaybe "" maybeQualified
               , spacesFollowingQualified
               , maybe "" (\packageName -> "\"" <> packageName <> "\"") maybePackageName
