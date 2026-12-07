@@ -1,0 +1,15 @@
+module Pkg where
+
+-- alpha
+import splice Alpha (a)
+import Alpha (a)
+import {-# SOURCE #-} quote Alpha (d)
+
+-- beta
+import Beta (b)
+import quote Beta (c)
+import splice qualified Beta as B
+import Beta splice (e)
+
+x :: Int
+x = 1
